@@ -56,9 +56,15 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+
+    // Navigation
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
+    // DataStore
+    implementation(libs.androidx.preference.ktx)
+    implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
 
