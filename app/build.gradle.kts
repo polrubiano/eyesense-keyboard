@@ -63,7 +63,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
 
     // DataStore
-    implementation(libs.androidx.preference.ktx)
     implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
