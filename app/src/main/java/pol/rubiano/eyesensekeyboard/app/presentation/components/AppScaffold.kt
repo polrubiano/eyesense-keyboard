@@ -15,6 +15,7 @@ fun AppScaffold(
     hasNavigationIcon: Boolean = false,
     onNavigationIconClick: () -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
     Scaffold(
@@ -27,6 +28,7 @@ fun AppScaffold(
                 title = title
             )
         },
+        bottomBar = bottomBar,
         content = content
     )
 }

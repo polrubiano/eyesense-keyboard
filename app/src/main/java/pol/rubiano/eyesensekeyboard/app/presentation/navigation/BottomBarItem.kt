@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import pol.rubiano.eyesensekeyboard.R
 
 enum class BottomBarItem(
-    val route: AppRoute,
+    val route: BottomBarDestination,
     @param:DrawableRes val icon: Int,
     @param:StringRes val label: Int
 ) {
