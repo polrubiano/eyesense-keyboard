@@ -34,28 +34,32 @@ fun AppScreen() {
         val backStack = rememberNavBackStack(startRoute)
         val currentRoute = backStack.lastOrNull() as? AppRoute
         val currentTab = backStack.lastOrNull { it is BottomBarDestination } as? BottomBarDestination
+        val isFullScreen = currentRoute?.isFullScreen == true
 
         AppScaffold(
             title = currentRoute?.let { stringResource(it.title) }.orEmpty(),
+            showTopBar = !isFullScreen,
             hasNavigationIcon = currentRoute !is BottomBarDestination,
             onNavigationIconClick = { backStack.removeLastOrNull() },
             bottomBar = {
-                AppBottomBar(
-                    selected = currentTab,
-                    onSelect = { tab ->
-                        if (tab != currentTab) {
-                            while (backStack.size > 1) backStack.removeLastOrNull()
-                            if (tab != startRoute) backStack.add(tab)
+                if (!isFullScreen) {
+                    AppBottomBar(
+                        selected = currentTab,
+                        onSelect = { tab ->
+                            if (tab != currentTab) {
+                                while (backStack.size > 1) backStack.removeLastOrNull()
+                                if (tab != startRoute) backStack.add(tab)
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
         ) { innerPadding ->
             AppNavHost(
                 backStack = backStack,
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(16.dp)
+                    .padding(if (isFullScreen) 0.dp else 16.dp)
             )
         }
     }

@@ -8,6 +8,7 @@ import pol.rubiano.eyesensekeyboard.R
 @Serializable sealed interface AppRoute : NavKey {
     @get:StringRes
     val title: Int
+    val isFullScreen: Boolean get() = false
 }
 
 @Serializable sealed interface BottomBarDestination : AppRoute
@@ -18,6 +19,7 @@ import pol.rubiano.eyesensekeyboard.R
 
 @Serializable data object ChatRoute : BottomBarDestination {
     override val title get() = R.string.chat
+    override val isFullScreen get() = true
 }
 
 @Serializable data object SettingsRoute : BottomBarDestination {

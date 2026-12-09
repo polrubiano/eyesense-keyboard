@@ -12,6 +12,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 fun AppScaffold(
     title: String,
     modifier: Modifier = Modifier,
+    showTopBar: Boolean = true,
     hasNavigationIcon: Boolean = false,
     onNavigationIconClick: () -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
@@ -21,12 +22,14 @@ fun AppScaffold(
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            AppTopBar(
-                scrollBehavior = scrollBehavior,
-                hasNavigationIcon = hasNavigationIcon,
-                onNavigationIconClick = onNavigationIconClick,
-                title = title
-            )
+            if (showTopBar) {
+                AppTopBar(
+                    scrollBehavior = scrollBehavior,
+                    hasNavigationIcon = hasNavigationIcon,
+                    onNavigationIconClick = onNavigationIconClick,
+                    title = title
+                )
+            }
         },
         bottomBar = bottomBar,
         content = content
