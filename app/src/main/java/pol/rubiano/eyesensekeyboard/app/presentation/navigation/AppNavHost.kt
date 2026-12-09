@@ -8,12 +8,10 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import pol.rubiano.eyesensekeyboard.features.settings.presentation.SettingsViewModel
 
 @Composable
 fun AppNavHost(
     backStack: NavBackStack<NavKey>,
-    settingsViewModel: SettingsViewModel,
     modifier: Modifier = Modifier,
 ) {
     NavDisplay(
@@ -25,7 +23,8 @@ fun AppNavHost(
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
-            settingsEntries(settingsViewModel)
+            chatEntries()
+            settingsEntries()
         },
     )
 }

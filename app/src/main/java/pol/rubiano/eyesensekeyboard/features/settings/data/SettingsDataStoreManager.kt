@@ -5,10 +5,13 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -27,19 +30,27 @@ class SettingsDataStoreManager @Inject constructor(
         val HIGH_CONTRAST_ENABLED = booleanPreferencesKey("high_contrast_enabled")
     }
 
-    fun getDarkThemeEnabled(): Flow<Boolean> = dataStore.data.map { preferences ->
+    /**
+     * The stored preferences, falling back to empty ones (all defaults) when the
+     * file can't be read, so a disk error doesn't crash the app on start.
+     * Only IOException is recovered: anything else is a bug and is rethrown.
+     */
+    private val storedPreferences: Flow<Preferences> = dataStore.data
+        .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+
+    fun getDarkThemeEnabled(): Flow<Boolean> = storedPreferences.map { preferences ->
         preferences[PreferenceKeys.DARK_THEME_ENABLED] ?: false
     }
 
-    fun getDynamicColorEnabled(): Flow<Boolean> = dataStore.data.map { preferences ->
+    fun getDynamicColorEnabled(): Flow<Boolean> = storedPreferences.map { preferences ->
         preferences[PreferenceKeys.DYNAMIC_COLOR_ENABLED] ?: false
     }
 
-    fun getMediumContrastEnabled(): Flow<Boolean> = dataStore.data.map { preferences ->
+    fun getMediumContrastEnabled(): Flow<Boolean> = storedPreferences.map { preferences ->
         preferences[PreferenceKeys.MEDIUM_CONTRAST_ENABLED] ?: false
     }
 
-    fun getHighContrastEnabled(): Flow<Boolean> = dataStore.data.map { preferences ->
+    fun getHighContrastEnabled(): Flow<Boolean> = storedPreferences.map { preferences ->
         preferences[PreferenceKeys.HIGH_CONTRAST_ENABLED] ?: false
     }
 

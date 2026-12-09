@@ -18,16 +18,14 @@ import pol.rubiano.eyesensekeyboard.features.settings.presentation.SettingsViewM
 @Composable
 fun AppScreen() {
     val settingsViewModel: SettingsViewModel = hiltViewModel()
-    val darkTheme by settingsViewModel.darkThemeEnabled.collectAsStateWithLifecycle()
-    val dynamicColor by settingsViewModel.dynamicColorEnabled.collectAsStateWithLifecycle()
-    val mediumContrast by settingsViewModel.mediumContrastEnabled.collectAsStateWithLifecycle()
-    val highContrast by settingsViewModel.highContrastEnabled.collectAsStateWithLifecycle()
+    val themeState by settingsViewModel.themeState.collectAsStateWithLifecycle()
+    val theme = themeState ?: return
 
     AppTheme(
-        darkTheme = darkTheme,
-        dynamicColor = dynamicColor,
-        mediumContrast = mediumContrast,
-        highContrast = highContrast,
+        darkTheme = theme.darkTheme,
+        dynamicColor = theme.dynamicColor,
+        mediumContrast = theme.mediumContrast,
+        highContrast = theme.highContrast,
     ) {
         val backStack = rememberNavBackStack(SettingsRoute)
         val currentRoute = backStack.lastOrNull() as? AppRoute
@@ -39,7 +37,6 @@ fun AppScreen() {
         ) { innerPadding ->
             AppNavHost(
                 backStack = backStack,
-                settingsViewModel = settingsViewModel,
                 modifier = Modifier.padding(innerPadding)
             )
         }
