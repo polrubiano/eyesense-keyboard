@@ -111,8 +111,7 @@ fun SettingsCategory(
     Text(
         text = title,
         modifier = modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 0.dp),
+            .fillMaxWidth(),
         style = appFontTitle,
         color = MaterialTheme.colorScheme.secondary,
     )
@@ -129,7 +128,7 @@ fun SettingsSwitchItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
