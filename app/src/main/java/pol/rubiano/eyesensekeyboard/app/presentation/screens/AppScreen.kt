@@ -14,7 +14,7 @@ import pol.rubiano.eyesensekeyboard.app.presentation.components.AppScaffold
 import pol.rubiano.eyesensekeyboard.app.presentation.navigation.AppNavHost
 import pol.rubiano.eyesensekeyboard.app.presentation.navigation.AppRoute
 import pol.rubiano.eyesensekeyboard.app.presentation.navigation.BottomBarDestination
-import pol.rubiano.eyesensekeyboard.app.presentation.navigation.SettingsRoute
+import pol.rubiano.eyesensekeyboard.app.presentation.navigation.HomeRoute
 import pol.rubiano.eyesensekeyboard.app.presentation.theme.AppTheme
 import pol.rubiano.eyesensekeyboard.features.settings.presentation.SettingsViewModel
 
@@ -30,7 +30,7 @@ fun AppScreen() {
         mediumContrast = theme.mediumContrast,
         highContrast = theme.highContrast,
     ) {
-        val startRoute = SettingsRoute
+        val startRoute = HomeRoute
         val backStack = rememberNavBackStack(startRoute)
         val currentRoute = backStack.lastOrNull() as? AppRoute
         val currentTab = backStack.lastOrNull { it is BottomBarDestination } as? BottomBarDestination

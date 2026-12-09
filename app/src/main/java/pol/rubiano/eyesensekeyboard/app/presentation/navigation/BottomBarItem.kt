@@ -9,6 +9,11 @@ enum class BottomBarItem(
     @param:DrawableRes val icon: Int,
     @param:StringRes val label: Int
 ) {
+    HOME(
+        route = HomeRoute,
+        icon = R.drawable.ic_home,
+        label = R.string.home
+    ),
     CHAT(
         route = ChatRoute,
         icon = R.drawable.ic_chat,

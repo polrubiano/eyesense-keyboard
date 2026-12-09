@@ -12,6 +12,10 @@ import pol.rubiano.eyesensekeyboard.R
 
 @Serializable sealed interface BottomBarDestination : AppRoute
 
+@Serializable data object HomeRoute : BottomBarDestination {
+    override val title get() = R.string.home
+}
+
 @Serializable data object ChatRoute : BottomBarDestination {
     override val title get() = R.string.chat
 }

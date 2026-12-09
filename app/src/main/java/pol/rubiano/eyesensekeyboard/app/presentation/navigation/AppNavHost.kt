@@ -23,6 +23,7 @@ fun AppNavHost(
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
+            homeEntries()
             chatEntries()
             settingsEntries()
         },
