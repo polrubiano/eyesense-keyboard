@@ -11,7 +11,13 @@
     <string name="high_contrast">Alto contraste</string>
     <string name="high_contrast_desc">Maximiza la legibilidad.</string>
     <string name="home">Inicio</string>
+    <string name="key_clear_text">Borrar todo el texto</string>
+    <string name="key_delete_character">Borrar carácter</string>
+    <string name="key_settings">Ajustes</string>
+    <string name="key_select_emotion">Elegir emoción</string>
+    <string name="key_space">Espacio</string>
+    <string name="key_speak">Leer en voz alta</string>
     <string name="medium_contrast">Medio contraste</string>
     <string name="medium_contrast_desc">Mejora la legibilidad.</string>
-    <string name="settings">Opciones</string>
+    <string name="settings">Ajustes</string>
 </resources>

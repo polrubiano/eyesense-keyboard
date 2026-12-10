@@ -1,33 +1,36 @@
 package pol.rubiano.eyesensekeyboard.features.chat.presentation.screens
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import pol.rubiano.eyesensekeyboard.R
-import pol.rubiano.eyesensekeyboard.app.presentation.theme.appFontTitle
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import pol.rubiano.eyesensekeyboard.features.chat.keyboard.domain.keys.Key
+import pol.rubiano.eyesensekeyboard.features.chat.keyboard.domain.writing.Writing
+import pol.rubiano.eyesensekeyboard.features.chat.keyboard.presentation.KeyboardViewModel
+import pol.rubiano.eyesensekeyboard.features.chat.keyboard.presentation.components.KeyboardPanel
 
 @Composable
-fun ChatScreen() = ChatScreenContent()
+fun ChatScreen(viewModel: KeyboardViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    ChatScreenContent(
+        state = state,
+        onKeyClick = viewModel::onKeyClick,
+        onClearText = viewModel::onClearText,
+    )
+}
 
 @Composable
 fun ChatScreenContent(
-    modifier: Modifier = Modifier
+    state: Writing,
+    onKeyClick: (Key) -> Unit,
+    onClearText: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-    ) {
-        Text(
-            text = stringResource(R.string.chat),
-            style = appFontTitle,
-            color = MaterialTheme.colorScheme.secondary
-        )
-    }
+    KeyboardPanel(
+        state = state,
+        onKeyClick = onKeyClick,
+        onClearText = onClearText,
+        modifier = modifier,
+    )
 }
