@@ -15,6 +15,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+private val SQRT3 = sqrt(3f)
+
 class KeyboardMeasures(val keyGrid: KeyGrid, val hexRadius: Float) {
 
     init {
@@ -48,15 +50,13 @@ class KeyboardMeasures(val keyGrid: KeyGrid, val hexRadius: Float) {
     }
 
     companion object {
-        private val SQRT3 = sqrt(3f)
-
         private val VERTEX_ANGLES: List<Float> =
             (0 until 6).map { i -> ((60 * i - 30) * PI / 180.0).toFloat() }
 
-        fun fit(panel: KeyGrid, availableWidth: Float, availableHeight: Float): KeyboardMeasures {
-            val radiusByWidth = availableWidth / ((2 * panel.rings + 1) * SQRT3)
-            val radiusByHeight = availableHeight / (3 * panel.visibleRowsAroundCenter + 2)
-            return KeyboardMeasures(panel, min(radiusByWidth, radiusByHeight))
+        fun fit(keyGrid: KeyGrid, availableWidth: Float, availableHeight: Float): KeyboardMeasures {
+            val radiusByWidth = availableWidth / ((2 * keyGrid.rings + 1) * SQRT3)
+            val radiusByHeight = availableHeight / (3 * keyGrid.visibleRowsAroundCenter + 2)
+            return KeyboardMeasures(keyGrid, min(radiusByWidth, radiusByHeight))
         }
     }
 }
@@ -70,15 +70,15 @@ fun KeyboardMeasures.keyAt(point: Point): Key? {
     return keyGrid.slotOf(nearest)
 }
 
-fun KeyboardMeasures.pixelToHex(point: Point): KeyPosition {
+private fun KeyboardMeasures.pixelToHex(point: Point): KeyPosition {
     val x = point.x - origin.x
     val y = point.y - origin.y
     val r = (2f / 3f) * y / hexRadius
-    val q = (sqrt(3f) / 3f * x - y / 3f) / hexRadius
+    val q = (SQRT3 / 3f * x - y / 3f) / hexRadius
     return hexRound(q, r)
 }
 
-fun hexRound(q: Float, r: Float): KeyPosition {
+private fun hexRound(q: Float, r: Float): KeyPosition {
     val s = -q - r
     var rq = q.roundToInt()
     var rr = r.roundToInt()
@@ -122,10 +122,10 @@ fun KeyboardMeasures.outline(key: Key): KeyOutline = when (key) {
     }
 }
 
-fun List<Point>.average(): Point =
+private fun List<Point>.average(): Point =
     Point(map { it.x }.average().toFloat(), map { it.y }.average().toFloat())
 
-fun KeyboardMeasures.regionOutline(cells: Set<KeyPosition>): List<Point> {
+private fun KeyboardMeasures.regionOutline(cells: Set<KeyPosition>): List<Point> {
     require(cells.isNotEmpty()) { "A region needs at least one cell" }
 
     val sides = HashMap<HexVertex, Pair<HexVertex, Point>>()

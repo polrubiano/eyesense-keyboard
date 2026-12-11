@@ -4,6 +4,7 @@
     <string name="appearance">Apariencia</string>
     <string name="back">Volver</string>
     <string name="chat">Chat</string>
+    <string name="settings_close">Cerrar ajustes</string>
     <string name="dark_theme">Tema oscuro</string>
     <string name="dark_theme_desc">Usa el tema oscuro.</string>
     <string name="dynamic_color">Color dinámico</string>
@@ -20,4 +21,7 @@
     <string name="medium_contrast">Medio contraste</string>
     <string name="medium_contrast_desc">Mejora la legibilidad.</string>
     <string name="settings">Ajustes</string>
+    <string name="settings_tab_language">Idioma</string>
+    <string name="settings_tab_sample_2">Opción 2</string>
+    <string name="settings_tab_sample_3">Opción 3</string>
 </resources>

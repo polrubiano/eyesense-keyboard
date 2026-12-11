@@ -3,6 +3,7 @@ package pol.rubiano.eyesensekeyboard.features.chat.keyboard.presentation.compone
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import pol.rubiano.eyesensekeyboard.features.chat.keyboard.domain.keys.Key
 import pol.rubiano.eyesensekeyboard.features.chat.keyboard.domain.writing.SpokenMessage
 import pol.rubiano.eyesensekeyboard.features.chat.keyboard.domain.writing.Writing
+import pol.rubiano.eyesensekeyboard.features.chat.keyboard.presentation.geometry.KeyboardMeasures
 
 @Composable
 fun KeyboardPanel(
@@ -24,6 +26,7 @@ fun KeyboardPanel(
     onKeyClick: (Key) -> Unit,
     onClearText: () -> Unit,
     modifier: Modifier = Modifier,
+    settings: @Composable (slot: Modifier) -> Unit = {},
 ) {
     val keyboard = state.keyboard
 
@@ -48,14 +51,24 @@ fun KeyboardPanel(
             }
         }
 
-        KeyGridView(
-            keyGrid = keyboard.keyGrid,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(8.dp),
-            onKeyClick = onKeyClick,
-        ) { key ->
-            KeyView(keyboard.assignmentOf(key))
+        if (state.settingsOpen) {
+            val panelRatio = KeyboardMeasures(keyboard.keyGrid, hexRadius = 1f).let { it.width / it.height }
+            settings(
+                Modifier
+                    .padding(8.dp)
+                    .fillMaxWidth()
+                    .aspectRatio(panelRatio),
+            )
+        } else {
+            KeyGridView(
+                keyGrid = keyboard.keyGrid,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(8.dp),
+                onKeyClick = onKeyClick,
+            ) { key ->
+                KeyView(keyboard.assignmentOf(key))
+            }
         }
     }
 }
